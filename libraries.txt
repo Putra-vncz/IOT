@@ -1,0 +1,7 @@
+# Wokwi Arduino Library Dependencies
+# Format: Satu nama library per baris (sesuai Arduino Library Manager)
+
+LiquidCrystal I2C
+ArduinoJson
+DHT sensor library
+Adafruit Unified Sensor

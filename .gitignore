@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.env
+
+# LSTM Model artifacts (akan di-generate ulang saat docker build)
+python/*.h5
+python/*.pkl
+python/*.csv
+
+# Wokwi build artifacts
+*.elf
+*.hex
+*.bin
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Node
+node_modules/

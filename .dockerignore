@@ -1,0 +1,13 @@
+__pycache__
+*.pyc
+*.pyo
+*.h5
+*.pkl
+*.csv
+.git
+.gitignore
+*.elf
+*.hex
+*.bin
+node_modules
+.vscode

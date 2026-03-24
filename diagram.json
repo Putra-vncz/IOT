@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "author": "Smart Greenhouse IoT",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 100,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -200,
+      "left": 280,
+      "attrs": { "pins": "i2c" }
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -200,
+      "left": -40,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 320,
+      "left": -120,
+      "attrs": { "value": "50" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 320,
+      "left": 20,
+      "attrs": { "value": "70" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot3",
+      "top": 320,
+      "left": 160,
+      "attrs": { "value": "40" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot4",
+      "top": 320,
+      "left": 300,
+      "attrs": { "value": "60" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_g",
+      "top": -200,
+      "left": 500,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_y",
+      "top": -200,
+      "left": 550,
+      "attrs": { "color": "yellow" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_r",
+      "top": -200,
+      "left": 600,
+      "attrs": { "color": "red" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -140,
+      "left": 490,
+      "attrs": { "resistance": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": -140,
+      "left": 540,
+      "attrs": { "resistance": "220" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -140,
+      "left": 590,
+      "attrs": { "resistance": "220" }
+    }
+  ],
+  "connections": [
+    ["dht:VCC", "esp:3V3", "red", []],
+    ["dht:SDA", "esp:D4", "green", []],
+    ["dht:GND", "esp:GND.1", "black", []],
+    ["pot1:VCC", "esp:3V3", "red", []],
+    ["pot1:GND", "esp:GND.1", "black", []],
+    ["pot1:SIG", "esp:D34", "blue", []],
+    ["pot2:VCC", "esp:3V3", "red", []],
+    ["pot2:GND", "esp:GND.1", "black", []],
+    ["pot2:SIG", "esp:D35", "purple", []],
+    ["pot3:VCC", "esp:3V3", "red", []],
+    ["pot3:GND", "esp:GND.1", "black", []],
+    ["pot3:SIG", "esp:D32", "orange", []],
+    ["pot4:VCC", "esp:3V3", "red", []],
+    ["pot4:GND", "esp:GND.1", "black", []],
+    ["pot4:SIG", "esp:D33", "cyan", []],
+    ["lcd:VCC", "esp:3V3", "red", []],
+    ["lcd:GND", "esp:GND.2", "black", []],
+    ["lcd:SDA", "esp:D21", "green", []],
+    ["lcd:SCL", "esp:D22", "yellow", []],
+    ["led_g:A", "r1:1", "green", []],
+    ["r1:2", "esp:D25", "green", []],
+    ["led_g:C", "esp:GND.2", "black", []],
+    ["led_y:A", "r2:1", "yellow", []],
+    ["r2:2", "esp:D26", "yellow", []],
+    ["led_y:C", "esp:GND.2", "black", []],
+    ["led_r:A", "r3:1", "red", []],
+    ["r3:2", "esp:D27", "red", []],
+    ["led_r:C", "esp:GND.2", "black", []]
+  ]
+}

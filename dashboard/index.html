@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Smart Greenhouse IoT Monitoring System - Real-time sensor monitoring with LSTM predictions">
+    <title>Smart Greenhouse IoT | Dashboard Monitor</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="header" id="main-header">
+        <div class="header-content">
+            <div class="header-left">
+                <div class="logo-icon">🌿</div>
+                <div class="header-text">
+                    <h1>Smart Greenhouse</h1>
+                    <p>IoT Monitoring System · ESP32 + MUX + LSTM</p>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="status-badge" id="system-status">
+                    <span class="status-dot"></span>
+                    <span class="status-text">Connecting...</span>
+                </div>
+                <div class="time-display" id="current-time">--:--:--</div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- ===== SENSOR CARDS ===== -->
+        <section class="sensor-cards" id="sensor-cards-section">
+            <div class="card sensor-card" id="card-temperature">
+                <div class="card-icon">🌡️</div>
+                <div class="card-info">
+                    <span class="card-label">Suhu Udara</span>
+                    <span class="card-value" id="val-temperature">--</span>
+                    <span class="card-unit">°C</span>
+                </div>
+                <div class="card-bar">
+                    <div class="card-bar-fill" id="bar-temperature" style="width: 0%"></div>
+                </div>
+                <span class="card-range">15°C - 35°C</span>
+            </div>
+
+            <div class="card sensor-card" id="card-humidity">
+                <div class="card-icon">💧</div>
+                <div class="card-info">
+                    <span class="card-label">Kelembaban Udara</span>
+                    <span class="card-value" id="val-humidity">--</span>
+                    <span class="card-unit">%</span>
+                </div>
+                <div class="card-bar">
+                    <div class="card-bar-fill" id="bar-humidity" style="width: 0%"></div>
+                </div>
+                <span class="card-range">25% - 85%</span>
+            </div>
+
+            <div class="card sensor-card" id="card-soil">
+                <div class="card-icon">🌱</div>
+                <div class="card-info">
+                    <span class="card-label">Kelembaban Tanah</span>
+                    <span class="card-value" id="val-soilMoisture">--</span>
+                    <span class="card-unit">%</span>
+                </div>
+                <div class="card-bar">
+                    <div class="card-bar-fill" id="bar-soilMoisture" style="width: 0%"></div>
+                </div>
+                <span class="card-range">25% - 85%</span>
+            </div>
+
+            <div class="card sensor-card" id="card-light">
+                <div class="card-icon">☀️</div>
+                <div class="card-info">
+                    <span class="card-label">Intensitas Cahaya</span>
+                    <span class="card-value" id="val-lightIntensity">--</span>
+                    <span class="card-unit">%</span>
+                </div>
+                <div class="card-bar">
+                    <div class="card-bar-fill" id="bar-lightIntensity" style="width: 0%"></div>
+                </div>
+                <span class="card-range">15% - 100%</span>
+            </div>
+
+            <div class="card sensor-card" id="card-ph">
+                <div class="card-icon">⚗️</div>
+                <div class="card-info">
+                    <span class="card-label">pH Tanah</span>
+                    <span class="card-value" id="val-phLevel">--</span>
+                    <span class="card-unit">pH</span>
+                </div>
+                <div class="card-bar">
+                    <div class="card-bar-fill" id="bar-phLevel" style="width: 0%"></div>
+                </div>
+                <span class="card-range">5.5 - 7.5</span>
+            </div>
+
+            <div class="card sensor-card" id="card-water">
+                <div class="card-icon">🚿</div>
+                <div class="card-info">
+                    <span class="card-label">Level Air</span>
+                    <span class="card-value" id="val-waterLevel">--</span>
+                    <span class="card-unit">%</span>
+                </div>
+                <div class="card-bar">
+                    <div class="card-bar-fill" id="bar-waterLevel" style="width: 0%"></div>
+                </div>
+                <span class="card-range">20% - 100%</span>
+            </div>
+        </section>
+
+        <!-- ===== CHARTS SECTION ===== -->
+        <section class="charts-section">
+            <div class="card chart-card" id="chart-card-main">
+                <div class="chart-header">
+                    <h2>📊 Monitoring Real-Time</h2>
+                    <div class="chart-controls">
+                        <button class="btn-chart active" data-sensor="temperature" id="btn-chart-temp">Suhu</button>
+                        <button class="btn-chart" data-sensor="humidity" id="btn-chart-hum">Kelembaban</button>
+                        <button class="btn-chart" data-sensor="soilMoisture" id="btn-chart-soil">Tanah</button>
+                        <button class="btn-chart" data-sensor="lightIntensity" id="btn-chart-light">Cahaya</button>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="main-chart"></canvas>
+                </div>
+            </div>
+
+            <div class="card chart-card" id="chart-card-prediction">
+                <div class="chart-header">
+                    <h2>🔮 Prediksi LSTM</h2>
+                    <span class="badge badge-lstm" id="prediction-model">Model: --</span>
+                </div>
+                <div class="chart-container">
+                    <canvas id="prediction-chart"></canvas>
+                </div>
+                <div class="prediction-info" id="prediction-info">
+                    <p>Prediksi 5 langkah ke depan menggunakan model LSTM</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SYSTEM INFO ===== -->
+        <section class="info-section">
+            <div class="card info-card" id="info-card-mux">
+                <h3>🔌 Multiplexer (CD74HC4067)</h3>
+                <div class="mux-diagram">
+                    <div class="mux-channel" id="mux-ch0"><span>CH0</span> Soil Moisture</div>
+                    <div class="mux-channel" id="mux-ch1"><span>CH1</span> Light Sensor</div>
+                    <div class="mux-channel" id="mux-ch2"><span>CH2</span> pH Sensor</div>
+                    <div class="mux-channel" id="mux-ch3"><span>CH3</span> Water Level</div>
+                    <div class="mux-output">
+                        <span>→ SIG → ADC (Pin 34)</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card info-card" id="info-card-lstm">
+                <h3>🧠 Arsitektur LSTM</h3>
+                <div class="lstm-layers">
+                    <div class="layer">Input <small>(10 × 6)</small></div>
+                    <div class="layer-arrow">↓</div>
+                    <div class="layer">LSTM <small>(64 units)</small></div>
+                    <div class="layer-arrow">↓</div>
+                    <div class="layer">Dropout <small>(0.2)</small></div>
+                    <div class="layer-arrow">↓</div>
+                    <div class="layer">LSTM <small>(32 units)</small></div>
+                    <div class="layer-arrow">↓</div>
+                    <div class="layer">Dense <small>(6 output)</small></div>
+                </div>
+            </div>
+
+            <div class="card info-card" id="info-card-status">
+                <h3>📋 Status Sistem</h3>
+                <div class="status-list">
+                    <div class="status-item">
+                        <span>Server</span>
+                        <span class="status-val" id="info-server">--</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Mode</span>
+                        <span class="status-val" id="info-mode">--</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Data CSV</span>
+                        <span class="status-val" id="info-csv">--</span>
+                    </div>
+                    <div class="status-item">
+                        <span>LSTM Model</span>
+                        <span class="status-val" id="info-lstm">--</span>
+                    </div>
+                    <div class="status-item">
+                        <span>Update</span>
+                        <span class="status-val" id="info-update">--</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <p>Smart Greenhouse IoT Monitoring System &copy; 2026 | ESP32 + CD74HC4067 MUX + LSTM Neural Network</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
